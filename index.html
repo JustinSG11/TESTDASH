@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Restructuring Process Atlas — Germany &amp; United Kingdom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #15243a;
+    --ink-soft: #364860;
+    --ink-muted: #6b7a91;
+    --ink-faint: #a8b3c3;
+    --paper: #eef2f7;
+    --paper-warm: #e1e7f0;
+    --paper-card: #f6f8fb;
+    --paper-bright: #ffffff;
+    --rule: #c7d0dd;
+    --rule-strong: #a3aec0;
+    --accent: #2e4a7a;
+    --accent-deep: #1a3057;
+    --accent-soft: #d3dceb;
+    --uk: #6b3340;
+    --uk-soft: #ead4d8;
+    --warn: #8a5a1c;
+    --warn-soft: #ead9b3;
+    --shadow: 0 1px 0 rgba(20,40,80,0.04), 0 2px 8px rgba(20,40,80,0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(46,74,122,0.05) 0%, transparent 45%),
+      radial-gradient(circle at 90% 95%, rgba(107,51,64,0.035) 0%, transparent 45%);
+    min-height: 100vh;
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  .masthead { border-bottom: 1px solid var(--ink); padding: 32px 0 22px; margin-bottom: 28px; }
+  .masthead-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-muted);
+    padding-bottom: 18px; border-bottom: 0.5px solid var(--rule); margin-bottom: 20px;
+  }
+  .masthead h1 {
+    font-family: 'IBM Plex Serif', serif; font-weight: 500;
+    font-size: 48px; line-height: 1.05; letter-spacing: -0.018em; margin-bottom: 10px;
+  }
+  .masthead .oneliner {
+    font-family: 'IBM Plex Serif', serif; font-style: italic;
+    font-size: 17px; color: var(--ink-soft); font-weight: 400;
+  }
+
+  .country-toggle {
+    display: inline-flex; background: var(--paper-bright);
+    border: 0.5px solid var(--rule-strong); padding: 4px; border-radius: 2px;
+    margin-top: 20px; box-shadow: var(--shadow);
+  }
+  .country-btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 10px 22px; background: transparent;
+    border: none; cursor: pointer; color: var(--ink-muted); font-weight: 500;
+    transition: all 0.2s;
+  }
+  .country-btn.active { background: var(--ink); color: var(--paper); }
+  .country-btn:not(.active):hover { color: var(--ink); }
+  .country-btn .flag {
+    display: inline-block; width: 18px; height: 12px; margin-right: 8px;
+    vertical-align: -1px; border: 0.5px solid rgba(0,0,0,0.2);
+  }
+  .flag-de { background: linear-gradient(to bottom, #000 33%, #d00 33% 66%, #ffce00 66%); }
+  .flag-uk {
+    background:
+      linear-gradient(to bottom, transparent 45%, #c8102e 45% 55%, transparent 55%),
+      linear-gradient(to right, transparent 45%, #c8102e 45% 55%, transparent 55%),
+      #012169;
+  }
+
+  .section-title {
+    display: flex; align-items: baseline; gap: 14px;
+    margin: 44px 0 18px; padding-bottom: 10px; border-bottom: 0.5px solid var(--rule);
+  }
+  .section-title .num {
+    font-family: 'IBM Plex Serif', serif; font-style: italic; font-weight: 400;
+    font-size: 30px; color: var(--accent); line-height: 1;
+  }
+  body.uk-mode .section-title .num { color: var(--uk); }
+  .section-title h2 {
+    font-family: 'IBM Plex Serif', serif; font-weight: 500;
+    font-size: 22px; letter-spacing: -0.01em;
+  }
+  .section-title .eyebrow {
+    margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; color: var(--ink-muted); text-transform: uppercase;
+  }
+
+  .controls {
+    background: var(--paper-bright); border: 0.5px solid var(--rule-strong);
+    padding: 24px 28px; box-shadow: var(--shadow);
+  }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px 28px;
+  }
+  .control { display: flex; flex-direction: column; gap: 6px; }
+  .control.hidden { display: none; }
+  .control label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-muted); font-weight: 500;
+  }
+  .control input, .control select {
+    font-family: 'Inter', sans-serif; font-size: 14px;
+    background: transparent; border: none; border-bottom: 1px solid var(--ink);
+    padding: 6px 0; color: var(--ink); outline: none; transition: border-color 0.15s;
+  }
+  .control input:focus, .control select:focus {
+    border-bottom-color: var(--accent); border-bottom-width: 2px; padding-bottom: 5px;
+  }
+  body.uk-mode .control input:focus, body.uk-mode .control select:focus {
+    border-bottom-color: var(--uk);
+  }
+  .control select {
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%2315243a' stroke-width='1' fill='none'/></svg>");
+    background-repeat: no-repeat; background-position: right 4px center; padding-right: 20px;
+  }
+
+  /* Stats with tooltips */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0; margin-top: 32px; border: 0.5px solid var(--rule-strong); background: var(--paper-bright);
+  }
+  .stat {
+    padding: 22px 24px; border-right: 0.5px solid var(--rule);
+    position: relative; cursor: help;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stat-label .info-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--rule); color: var(--ink-soft);
+    font-family: 'IBM Plex Serif', serif; font-style: italic; font-size: 10px;
+    line-height: 1; font-weight: 400; transition: background 0.15s, color 0.15s;
+  }
+  .stat:hover .info-icon { background: var(--accent); color: var(--paper-bright); }
+  body.uk-mode .stat:hover .info-icon { background: var(--uk); }
+  .stat-value {
+    font-family: 'IBM Plex Serif', serif; font-size: 28px; font-weight: 500;
+    line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 4px;
+  }
+  .stat-sub {
+    font-family: 'IBM Plex Serif', serif; font-style: italic;
+    font-size: 13px; color: var(--ink-muted);
+  }
+  .stat-marker {
+    position: absolute; top: 22px; right: 24px; font-family: 'IBM Plex Serif', serif;
+    font-style: italic; font-size: 14px; color: var(--accent);
+  }
+  body.uk-mode .stat-marker { color: var(--uk); }
+
+  /* Tooltip */
+  .stat-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    width: 260px;
+    border-radius: 2px;
+    box-shadow: 0 6px 24px rgba(20,40,80,0.18);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+    z-index: 10;
+    pointer-events: none;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+  .stat-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+  }
+  .stat-tooltip .tt-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--paper-warm);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .stat-tooltip .tt-formula {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #d8e0ed;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 0.5px solid rgba(255,255,255,0.15);
+  }
+  .stat:hover .stat-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .alerts { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .alerts:empty { margin-top: 0; }
+  .alert {
+    background: var(--warn-soft); border-left: 3px solid var(--warn);
+    padding: 12px 18px; font-size: 13.5px; color: #5a3208; line-height: 1.55;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .alert::before {
+    content: '!'; font-family: 'IBM Plex Serif', serif; font-weight: 600;
+    font-size: 18px; line-height: 1; color: var(--warn); flex-shrink: 0; margin-top: 1px;
+  }
+
+  .phases {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0; margin-bottom: 28px; border: 0.5px solid var(--rule-strong); background: var(--paper-bright);
+  }
+  .phase { padding: 16px 18px; border-right: 0.5px solid var(--rule); position: relative; }
+  .phase:last-child { border-right: none; }
+  .phase-num {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    color: var(--accent); letter-spacing: 0.1em; margin-bottom: 6px;
+  }
+  body.uk-mode .phase-num { color: var(--uk); }
+  .phase-title {
+    font-family: 'IBM Plex Serif', serif; font-weight: 500;
+    font-size: 15px; line-height: 1.3; margin-bottom: 4px;
+  }
+  .phase-sub { font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+
+  .timeline { margin-top: 8px; position: relative; }
+  .timeline-row {
+    display: grid; grid-template-columns: 130px 28px 1fr; gap: 18px;
+    padding: 14px 0; position: relative;
+  }
+  .timeline-row:not(:last-child)::after {
+    content: ''; position: absolute; left: 142px; top: 38px; bottom: -14px;
+    width: 1px; background: var(--rule-strong);
+  }
+  .timeline-date {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft);
+    padding-top: 14px; text-align: right; letter-spacing: 0.02em;
+  }
+  .timeline-date .day {
+    font-family: 'IBM Plex Serif', serif; font-weight: 500; font-size: 22px;
+    color: var(--ink); display: block; line-height: 1; margin-bottom: 2px;
+  }
+  .timeline-marker { position: relative; z-index: 2; }
+  .timeline-marker .dot {
+    width: 14px; height: 14px; border-radius: 50%; background: var(--paper);
+    border: 2px solid var(--accent); margin: 16px auto 0;
+  }
+  body.uk-mode .timeline-marker .dot { border-color: var(--uk); }
+  .timeline-marker.heavy .dot { background: var(--accent); }
+  body.uk-mode .timeline-marker.heavy .dot { background: var(--uk); }
+  .timeline-marker .num {
+    font-family: 'IBM Plex Serif', serif; font-style: italic;
+    font-size: 11px; color: var(--ink-muted); text-align: center; margin-top: 4px;
+  }
+  .timeline-content {
+    background: var(--paper-bright); border: 0.5px solid var(--rule);
+    padding: 14px 18px; transition: border-color 0.15s, transform 0.15s;
+  }
+  .timeline-content:hover { border-color: var(--ink-soft); transform: translateX(2px); }
+  .timeline-title {
+    font-family: 'IBM Plex Serif', serif; font-size: 17px; font-weight: 500;
+    margin-bottom: 3px; letter-spacing: -0.005em;
+  }
+  .timeline-sub { font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+  .timeline-tag {
+    display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-deep);
+    background: var(--accent-soft); padding: 2px 8px; margin-top: 8px; margin-right: 6px;
+  }
+  .timeline-tag.uk-tag { color: var(--uk); background: var(--uk-soft); }
+
+  .effort { background: var(--paper-bright); border: 0.5px solid var(--rule-strong); padding: 24px 28px; }
+  .effort-row {
+    display: grid; grid-template-columns: 250px 1fr 100px; gap: 20px;
+    align-items: center; padding: 14px 0; border-bottom: 0.5px dashed var(--rule);
+  }
+  .effort-row:last-child { border-bottom: none; }
+  .effort-phase { font-family: 'IBM Plex Serif', serif; font-size: 15px; font-weight: 500; }
+  .effort-who {
+    font-size: 11px; color: var(--ink-muted); font-style: italic;
+    margin-top: 2px; font-family: 'IBM Plex Serif', serif;
+  }
+  .effort-bar-wrap { position: relative; height: 22px; background: var(--paper-warm); overflow: hidden; }
+  .effort-bar { height: 100%; background: var(--ink); transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .effort-bar.high { background: var(--accent-deep); }
+  .effort-bar.med { background: var(--accent); }
+  .effort-bar.low { background: #6e83a8; }
+  body.uk-mode .effort-bar.high { background: var(--uk); }
+  body.uk-mode .effort-bar.med { background: #946070; }
+  body.uk-mode .effort-bar.low { background: #b08894; }
+  .effort-days {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    color: var(--ink-soft); text-align: right;
+  }
+  .effort-days .num {
+    font-family: 'IBM Plex Serif', serif; font-weight: 500;
+    font-size: 20px; color: var(--ink); display: block; line-height: 1;
+  }
+
+  .legal-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0; border: 0.5px solid var(--rule-strong); background: var(--paper-bright);
+  }
+  .legal-card {
+    padding: 20px 24px; border-right: 0.5px solid var(--rule);
+    border-bottom: 0.5px solid var(--rule); transition: background 0.15s;
+  }
+  .legal-card:hover { background: var(--paper-card); }
+  .legal-section {
+    font-family: 'IBM Plex Serif', serif; font-style: italic; font-weight: 500;
+    font-size: 13px; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 4px;
+  }
+  body.uk-mode .legal-section { color: var(--uk); }
+  .legal-title {
+    font-family: 'IBM Plex Serif', serif; font-size: 17px; font-weight: 500;
+    margin-bottom: 8px; letter-spacing: -0.005em;
+  }
+  .legal-body { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+
+  .footer {
+    margin-top: 64px; padding: 28px 0; border-top: 1px solid var(--ink);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.05em;
+    color: var(--ink-muted); text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    .masthead h1 { font-size: 34px; }
+    .timeline-row { grid-template-columns: 90px 22px 1fr; gap: 12px; }
+    .timeline-row:not(:last-child)::after { left: 100px; }
+    .effort-row { grid-template-columns: 1fr; gap: 8px; }
+    .stat { border-right: none; border-bottom: 0.5px solid var(--rule); }
+    .stat-tooltip { width: 220px; }
+  }
+
+  /* ---- Login gate ---- */
+  body.locked { overflow: hidden; }
+  .gate-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(46,74,122,0.07) 0%, transparent 45%),
+      radial-gradient(circle at 90% 95%, rgba(107,51,64,0.05) 0%, transparent 45%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px;
+  }
+  .gate-card {
+    background: var(--paper-bright);
+    border: 0.5px solid var(--rule-strong);
+    box-shadow: 0 8px 40px rgba(20,40,80,0.12);
+    max-width: 420px; width: 100%;
+    padding: 0;
+  }
+  .gate-head {
+    border-bottom: 1px solid var(--ink);
+    padding: 28px 32px 20px;
+  }
+  .gate-eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .gate-title {
+    font-family: 'IBM Plex Serif', serif; font-weight: 500;
+    font-size: 26px; line-height: 1.1; letter-spacing: -0.015em;
+  }
+  .gate-body { padding: 24px 32px 28px; }
+  .gate-note {
+    font-family: 'IBM Plex Serif', serif; font-style: italic;
+    font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 22px;
+  }
+  .gate-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+    font-weight: 500; display: block; margin-bottom: 8px;
+  }
+  .gate-input-row { display: flex; gap: 0; align-items: stretch; }
+  #gate-password {
+    flex: 1; font-family: 'Inter', sans-serif; font-size: 15px;
+    background: transparent; border: none; border-bottom: 1px solid var(--ink);
+    padding: 8px 0; color: var(--ink); outline: none; transition: border-color 0.15s;
+  }
+  #gate-password:focus { border-bottom-color: var(--accent); border-bottom-width: 2px; padding-bottom: 7px; }
+  .gate-btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 10px 22px; margin-left: 14px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .gate-btn:hover { background: var(--accent-deep); }
+  .gate-error {
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    color: var(--uk); margin-top: 14px; min-height: 18px;
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .gate-error.show { opacity: 1; }
+  .gate-foot {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint);
+    margin-top: 22px; padding-top: 16px; border-top: 0.5px solid var(--rule);
+    line-height: 1.6;
+  }
+  .gate-shake { animation: gateShake 0.4s ease; }
+  @keyframes gateShake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-7px); }
+    40%,80% { transform: translateX(7px); }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="gate-overlay" id="gate-overlay">
+  <div class="gate-card" id="gate-card">
+    <div class="gate-head">
+      <div class="gate-eyebrow">Restricted · Draft Document</div>
+      <div class="gate-title">The Restructuring Atlas</div>
+    </div>
+    <div class="gate-body">
+      <p class="gate-note">This is an internal draft. Enter the access password to view the dashboard.</p>
+      <label class="gate-label" for="gate-password">Access password</label>
+      <div class="gate-input-row">
+        <input type="password" id="gate-password" autocomplete="off" placeholder="••••••••••••" />
+        <button class="gate-btn" id="gate-btn">Unlock</button>
+      </div>
+      <div class="gate-error" id="gate-error">Incorrect password. Please try again.</div>
+      <div class="gate-foot">
+        Soft access gate only — not encryption.<br>Do not circulate outside the intended group.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>Restructuring &amp; Redundancy · HR Process Atlas</span>
+      <span id="today-date">—</span>
+    </div>
+    <h1>The Restructuring Atlas</h1>
+    <p class="oneliner">Workforce reduction across Germany and the United Kingdom &mdash; modelled live.</p>
+    <div class="country-toggle" role="tablist">
+      <button class="country-btn active" data-country="DE" role="tab"><span class="flag flag-de"></span>Germany</button>
+      <button class="country-btn" data-country="UK" role="tab"><span class="flag flag-uk"></span>United Kingdom</button>
+    </div>
+  </header>
+
+  <div class="section-title">
+    <span class="num">01</span>
+    <h2>Macro phases</h2>
+    <span class="eyebrow">Five-step framework</span>
+  </div>
+  <div class="phases" id="phases"></div>
+
+  <div class="section-title">
+    <span class="num">02</span>
+    <h2>Case parameters</h2>
+    <span class="eyebrow">Adjust freely</span>
+  </div>
+
+  <div class="controls">
+    <div class="controls-grid">
+      <div class="control">
+        <label for="decision-date">Decision date</label>
+        <input type="date" id="decision-date" value="2026-06-01" />
+      </div>
+      <div class="control">
+        <label for="redundancy-count">Number affected</label>
+        <input type="number" id="redundancy-count" value="1" min="1" max="5000" step="1" />
+      </div>
+      <div class="control">
+        <label for="tenure">Tenure (years)</label>
+        <input type="number" id="tenure" value="5" min="0" max="40" step="1" />
+      </div>
+      <div class="control" id="ctrl-works-council">
+        <label for="works-council">Works council (Betriebsrat)</label>
+        <select id="works-council">
+          <option value="yes" selected>Yes — present</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <div class="control" id="ctrl-protection">
+        <label for="protection">Special protection</label>
+        <select id="protection">
+          <option value="none" selected>None</option>
+          <option value="pregnancy">Pregnancy / parental leave</option>
+          <option value="disability">Severe disability</option>
+          <option value="works_council">Works council member</option>
+        </select>
+      </div>
+      <div class="control" id="ctrl-contract">
+        <label for="contract">Contract type</label>
+        <select id="contract">
+          <option value="permanent" selected>Permanent (unbefristet)</option>
+          <option value="probation">Probation (≤ 6 months)</option>
+          <option value="fixed">Fixed-term (befristet)</option>
+        </select>
+      </div>
+      <div class="control" id="ctrl-grounds">
+        <label for="grounds">Grounds</label>
+        <select id="grounds">
+          <option value="operational" selected>Operational (betriebsbedingt)</option>
+          <option value="personal">Personal (personenbedingt)</option>
+          <option value="conduct">Conduct (verhaltensbedingt)</option>
+        </select>
+      </div>
+      <div class="control hidden" id="ctrl-uk-reps">
+        <label for="uk-reps">Employee reps in place</label>
+        <select id="uk-reps">
+          <option value="union">Recognised trade union</option>
+          <option value="elected" selected>Elected reps</option>
+          <option value="none">None — need election</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-marker">i</div>
+      <div class="stat-label" id="stat1-label">Notice period <span class="info-icon">i</span></div>
+      <div class="stat-value" id="stat-notice">—</div>
+      <div class="stat-sub" id="stat-notice-sub">—</div>
+      <div class="stat-tooltip" id="tt-notice">
+        <span class="tt-title">How this is calculated</span>
+        <span id="tt-notice-body">—</span>
+        <div class="tt-formula" id="tt-notice-formula">—</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-marker">ii</div>
+      <div class="stat-label" id="stat2-label">Termination date <span class="info-icon">i</span></div>
+      <div class="stat-value" id="stat-termination">—</div>
+      <div class="stat-sub" id="stat-termination-sub">end of period</div>
+      <div class="stat-tooltip" id="tt-termination">
+        <span class="tt-title">How this is calculated</span>
+        <span id="tt-termination-body">—</span>
+        <div class="tt-formula" id="tt-termination-formula">—</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-marker">iii</div>
+      <div class="stat-label">Total duration <span class="info-icon">i</span></div>
+      <div class="stat-value" id="stat-duration">—</div>
+      <div class="stat-sub">decision to exit</div>
+      <div class="stat-tooltip" id="tt-duration">
+        <span class="tt-title">How this is calculated</span>
+        <span id="tt-duration-body">—</span>
+        <div class="tt-formula" id="tt-duration-formula">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alerts" id="alerts"></div>
+
+  <div class="section-title">
+    <span class="num">03</span>
+    <h2>Detailed timeline</h2>
+    <span class="eyebrow">Step by step</span>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="section-title">
+    <span class="num">04</span>
+    <h2>Effort distribution</h2>
+    <span class="eyebrow">Where the work lives</span>
+  </div>
+
+  <div class="effort" id="effort"></div>
+
+  <div class="section-title">
+    <span class="num">05</span>
+    <h2>Legal checkpoints</h2>
+    <span class="eyebrow">Statutory anchors</span>
+  </div>
+
+  <div class="legal-grid" id="legal"></div>
+
+  <footer class="footer">
+    Illustrative model · Built from internal HR guidance · Not legal advice
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('today-date').textContent =
+    new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+
+  let country = 'DE';
+
+  function fmtDate(d) {
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  function fmtDay(d) { return String(d.getDate()).padStart(2, '0'); }
+  function fmtMonthYear(d) {
+    return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  }
+  function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
+  function endOfMonth(d) { return new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+  function endOf15th(d) {
+    return d.getDate() <= 15
+      ? new Date(d.getFullYear(), d.getMonth(), 15)
+      : new Date(d.getFullYear(), d.getMonth() + 1, 15);
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+
+  function deNoticeFromTenure(years, contract) {
+    if (contract === 'probation') return { text: '2 weeks (probation)', short: '2 wk', days: 14, type: 'fixed', rule: 'Probation: flat 2-week notice, §622(3) BGB.' };
+    if (contract === 'fixed')    return { text: 'See contract; ordinary termination usually excluded', short: '—', days: 0, type: 'fixed', rule: 'Fixed-term: ordinary termination usually excluded; extraordinary only.' };
+    if (years < 2)  return { text: '4 weeks to 15th or month-end', short: '4 wk', days: 28, type: 'monthend15', rule: '< 2 yrs tenure: 4 weeks, ends on 15th or month-end. §622(1) BGB.' };
+    if (years < 5)  return { text: '1 month to month-end', short: '1 mo', days: 30, type: 'monthend', rule: '2–4 yrs tenure: 1 month, ends month-end. §622(2) BGB.' };
+    if (years < 8)  return { text: '2 months to month-end', short: '2 mo', days: 60, type: 'monthend', rule: '5–7 yrs tenure: 2 months, ends month-end. §622(2) BGB.' };
+    if (years < 10) return { text: '3 months to month-end', short: '3 mo', days: 90, type: 'monthend', rule: '8–9 yrs tenure: 3 months, ends month-end. §622(2) BGB.' };
+    if (years < 12) return { text: '4 months to month-end', short: '4 mo', days: 120, type: 'monthend', rule: '10–11 yrs tenure: 4 months, ends month-end. §622(2) BGB.' };
+    if (years < 15) return { text: '5 months to month-end', short: '5 mo', days: 150, type: 'monthend', rule: '12–14 yrs tenure: 5 months, ends month-end. §622(2) BGB.' };
+    if (years < 20) return { text: '6 months to month-end', short: '6 mo', days: 180, type: 'monthend', rule: '15–19 yrs tenure: 6 months, ends month-end. §622(2) BGB.' };
+    return { text: '7 months to month-end', short: '7 mo', days: 210, type: 'monthend', rule: '20+ yrs tenure: 7 months, ends month-end. §622(2) BGB.' };
+  }
+
+  function ukNoticeFromTenure(years) {
+    if (years < (1/12)) return { text: 'None below 1 month service', short: '0 wk', days: 0, rule: 'Under 1 month service: no statutory notice required.' };
+    if (years < 2)  return { text: '1 week statutory minimum', short: '1 wk', days: 7, rule: '1 month to under 2 yrs: 1 week minimum. ERA 1996 s.86.' };
+    if (years >= 12) return { text: '12 weeks (cap)', short: '12 wk', days: 84, rule: '12+ yrs: capped at 12 weeks. ERA 1996 s.86.' };
+    return { text: years + ' weeks (1 per year of service)', short: years + ' wk', days: years * 7, rule: '2+ yrs: 1 week per complete year of service. ERA 1996 s.86.' };
+  }
+
+  function ukConsultationDays(count) {
+    if (count >= 100) return { days: 45, label: '45 days (100+)' };
+    if (count >= 20)  return { days: 30, label: '30 days (20–99)' };
+    return { days: 0, label: 'No collective duty (< 20)' };
+  }
+
+  const phasesDE = [
+    { num: '01', title: 'Early idea & alignment', sub: 'Manager identifies need; HRBP engaged immediately. No employee-facing action.' },
+    { num: '02', title: 'Business case & approval', sub: 'Rationale, target state, role impact, costs, risks. Signed off by authorised decision-maker.' },
+    { num: '03', title: 'Stakeholder & works council assessment', sub: 'Legal obligations identified. §§99, 111 BetrVG checks. Documents prepared.' },
+    { num: '04', title: 'IA, Sozialplan, selection & dismissals', sub: 'The legally ordered execution sequence. See timeline below.' },
+    { num: '05', title: 'Communication cascade', sub: 'Works council → 1:1 affected → team → wider organisation, in that strict order.' }
+  ];
+  const phasesUK = [
+    { num: '01', title: 'Business case & initial assessment', sub: 'Confirm redundancies are necessary; identify roles at risk.' },
+    { num: '02', title: 'Determine if collective consultation applies', sub: '20+ proposed within 90 days triggers s.188 duty and HR1 filing.' },
+    { num: '03', title: 'Consultation with employee representatives', sub: 'Trade union or elected reps. Written information shared. 30 / 45 day minimum.' },
+    { num: '04', title: 'Selection, scoring & individual consultation', sub: 'Selection pool → matrix → moderation → outcome meetings → scoring appeals.' },
+    { num: '05', title: 'Dismissal, appeal & exit', sub: 'Dismissal meeting with right to be accompanied; notice issued; appeals; outplacement.' }
+  ];
+
+  function compute() {
+    const decisionStr = document.getElementById('decision-date').value;
+    const count = parseInt(document.getElementById('redundancy-count').value, 10) || 1;
+    const tenure = parseInt(document.getElementById('tenure').value, 10) || 0;
+    if (!decisionStr) return;
+    const decision = new Date(decisionStr + 'T00:00:00');
+
+    const phases = country === 'DE' ? phasesDE : phasesUK;
+    document.getElementById('phases').innerHTML = phases.map(p =>
+      '<div class="phase"><div class="phase-num">PHASE ' + p.num + '</div>' +
+      '<div class="phase-title">' + p.title + '</div>' +
+      '<div class="phase-sub">' + p.sub + '</div></div>'
+    ).join('');
+
+    if (country === 'DE') buildDE(decision, count, tenure);
+    else buildUK(decision, count, tenure);
+  }
+
+  function buildDE(decision, count, tenure) {
+    const wc = document.getElementById('works-council').value;
+    const prot = document.getElementById('protection').value;
+    const contract = document.getElementById('contract').value;
+    const grounds = document.getElementById('grounds').value;
+    const isCollective = count >= 20;
+
+    const phase1 = addDays(decision, 5);
+    const phase2 = addDays(phase1, 10);
+    const phase3 = addDays(phase2, 7);
+    const iaStart = addDays(phase3, 3);
+    const iaSigned = wc === 'yes' ? addDays(iaStart, isCollective ? 28 : 14) : iaStart;
+    const aufhebungWindow = addDays(iaSigned, 14);
+    const sozialauswahl = addDays(aufhebungWindow, 5);
+    const wcHearing = wc === 'yes' ? addDays(sozialauswahl, 3) : sozialauswahl;
+    const wcResponse = wc === 'yes' ? addDays(wcHearing, 7) : wcHearing;
+    const authApproval = (prot !== 'none') ? addDays(wcResponse, 30) : wcResponse;
+    const massNotif = isCollective ? addDays(authApproval, 3) : authApproval;
+    const noticeServed = addDays(massNotif, 1);
+    const lawsuitDeadline = addDays(noticeServed, 21);
+
+    const notice = deNoticeFromTenure(tenure, contract);
+    let termination;
+    if (notice.type === 'fixed') termination = addDays(noticeServed, notice.days);
+    else if (notice.type === 'monthend15') termination = endOf15th(addDays(noticeServed, notice.days));
+    else termination = endOfMonth(addDays(noticeServed, notice.days));
+
+    document.getElementById('stat1-label').innerHTML = 'Notice period <span class="info-icon">i</span>';
+    document.getElementById('stat-notice').textContent = notice.short;
+    document.getElementById('stat-notice-sub').textContent = notice.text;
+    document.getElementById('stat2-label').innerHTML = 'Termination date <span class="info-icon">i</span>';
+    document.getElementById('stat-termination').textContent = fmtDate(termination);
+    document.getElementById('stat-termination-sub').textContent = 'End of period';
+    document.getElementById('stat-duration').textContent = daysBetween(decision, termination) + ' days';
+
+    // Tooltips
+    document.getElementById('tt-notice-body').textContent =
+      'German statutory notice ladder under §622 BGB. Notice length grows with tenure and ends on a fixed calendar date (15th or month-end).';
+    document.getElementById('tt-notice-formula').textContent = notice.rule;
+
+    let termRule = 'Notice served (' + fmtDate(noticeServed) + ') + ' + notice.days + ' days';
+    if (notice.type === 'monthend') termRule += ', then rounded to end of month.';
+    else if (notice.type === 'monthend15') termRule += ', then rounded to 15th or month-end.';
+    else termRule += ' (no rounding).';
+
+    document.getElementById('tt-termination-body').textContent =
+      'The day employment ends. Notice runs from the date the dismissal letter is received, plus the notice period in days, rounded forward to the next valid termination date.';
+    document.getElementById('tt-termination-formula').textContent = termRule;
+
+    const wcSteps = wc === 'yes' ? ' + works council consultation (' + (isCollective ? 28 : 14) + ' days IA/SP + 10 days §102 hearing)' : '';
+    const protSteps = prot !== 'none' ? ' + authority approval (30 days)' : '';
+    const massSteps = isCollective ? ' + Massenentlassungsanzeige (4 days)' : '';
+    document.getElementById('tt-duration-body').textContent =
+      'Total elapsed days from the decision date to the final termination date, summing every gated stage that applies to this case.';
+    document.getElementById('tt-duration-formula').textContent =
+      'Prep & approval (22 days)' + wcSteps + ' + Aufhebung window (14 days) + Sozialauswahl (5 days)' + protSteps + massSteps + ' + notice period (' + notice.days + ' days).';
+
+    const alerts = [];
+    if (count <= 10) alerts.push('Companies with ten or fewer employees fall outside the Kündigungsschutzgesetz. Social justification is not required, but the General Equal Treatment Act (AGG) still applies in full.');
+    if (isCollective) alerts.push('Mass layoff: the Agentur für Arbeit must be notified before any notice is served (§17 KSchG). Failure renders all dismissals void.');
+    if (prot === 'pregnancy') alerts.push('Pregnancy and parental leave: dismissal is void without prior approval from the responsible state authority (§17 MuSchG, §18 BEEG).');
+    if (prot === 'disability') alerts.push('Severe disability: prior consent of the Integrationsamt required (§168 SGB IX). Adds approximately four weeks.');
+    if (prot === 'works_council') alerts.push('Works council members enjoy near-absolute protection (§15 KSchG). Ordinary dismissal is impossible.');
+    if (contract === 'fixed') alerts.push('Fixed-term contracts cannot ordinarily be terminated unless the contract expressly permits it. Termination requires extraordinary grounds under §626 BGB.');
+    if (contract === 'probation') alerts.push('During probation (max 6 months), the two-week notice applies without justification. KSchG protection has not yet attached.');
+    if (grounds === 'conduct') alerts.push('Conduct-based dismissal almost always requires a prior written warning (Abmahnung) for the same or comparable offence.');
+    if (grounds === 'personal') alerts.push('Personal grounds typically require a negative health prognosis, significant operational impact, and a failed BEM procedure (§167 SGB IX).');
+    if (wc === 'yes') alerts.push('No employee-facing communication before §102 BetrVG works council hearing is complete. Per your internal guidance, the cascade is: works council → 1:1 → team → wider org.');
+
+    document.getElementById('alerts').innerHTML = alerts.map(a => '<div class="alert">' + a + '</div>').join('');
+
+    const steps = [
+      { date: decision, title: 'Phase 1 — Early idea & alignment', sub: 'Manager identifies need (efficiency, strategy, budget, role duplication). HRBP engaged before any further step. People-risk and co-determination assessed.', tags: ['Phase 01', 'No emp. comms'] },
+      { date: phase1, title: 'Phase 2 — Business case prepared', sub: 'Purpose, target state, role and structure impact, cost implications, risk assessment compiled by manager with HR validation.', tags: ['Phase 02'] },
+      { date: phase2, title: 'Final approval obtained', sub: 'Proposal submitted to authorised decision-maker (Management Team, Steering Committee). All signatures collected. Strictly no employee communication yet.', tags: ['Gate'] },
+      { date: phase3, title: 'Phase 3 — Stakeholder & works council assessment', sub: 'Determine legal obligations under §§99, 111 BetrVG. Org charts, role descriptions and impact summaries prepared. Coordinate meetings with employee representatives.', tags: ['§99, §111 BetrVG'] }
+    ];
+
+    if (wc === 'yes') {
+      steps.push({ date: iaStart, title: 'Interessenausgleich negotiations begin', sub: 'Agreement with works council on whether and how the restructuring takes place. Covers description, justification, timeline, target structure, affected functions — not yet individuals.', tags: ['§111 BetrVG'] });
+      steps.push({ date: iaSigned, title: 'Interessenausgleich & Sozialplan signed', sub: 'IA and SP negotiated in parallel, signed as separate agreements. Social plan covers severance, transfer company, qualification, hardship, cost compensation. Individual personnel measures may now begin.', tags: ['§112 BetrVG', 'Gate'] });
+    }
+
+    steps.push({ date: aufhebungWindow, title: 'Aufhebungsverträge offered (voluntary)', sub: 'Always first. Reduces necessary dismissals, no social selection applies, employees exit voluntarily, low legal risk, greater flexibility downstream.', tags: ['Voluntary phase'] });
+    steps.push({ date: sozialauswahl, title: 'Sozialauswahl on remaining population', sub: 'Executed after Aufhebungen close. Mandatory criteria: length of service, age, maintenance obligations, severe disability. Based on the final group of comparable employees.', tags: ['Social selection'] });
+
+    if (wc === 'yes') {
+      steps.push({ date: wcHearing, title: '§102 BetrVG hearing per individual', sub: 'Complete documentation of social selection provided to works council. Full information on reason, criteria and comparison. A dismissal without a proper hearing is legally invalid.', tags: ['§102 BetrVG'] });
+      steps.push({ date: wcResponse, title: 'Works council response deadline', sub: 'One week for ordinary dismissal, three days for extraordinary. Silence counts as no objection.', tags: ['§102 BetrVG'] });
+    }
+    if (prot === 'pregnancy') steps.push({ date: authApproval, title: 'State authority approval', sub: 'Required consent from the Aufsichtsbehörde before notice can be served.', tags: ['§17 MuSchG'] });
+    else if (prot === 'disability') steps.push({ date: authApproval, title: 'Integrationsamt consent', sub: 'Required consent from the integration office before notice can be served.', tags: ['§168 SGB IX'] });
+    else if (prot === 'works_council') steps.push({ date: authApproval, title: 'Works council / labour court consent', sub: 'Consent of the works council itself, or substitution by labour court.', tags: ['§15 KSchG'] });
+    if (isCollective) steps.push({ date: massNotif, title: 'Massenentlassungsanzeige to Agentur für Arbeit', sub: 'Mass layoff notification filed. Notices may only be served once filing is received.', tags: ['§17 KSchG'] });
+
+    steps.push({ date: noticeServed, title: 'Notices issued', sub: 'Written notice with original signature. Ideally handed over in person, otherwise registered mail. Notice periods and special protections observed.', tags: ['Critical', 'heavy'] });
+    steps.push({ date: lawsuitDeadline, title: 'Lawsuit filing window closes', sub: 'Three weeks from receipt of dismissal letter. After this, the dismissal is legally settled unless filed.', tags: ['§4 KSchG'] });
+    steps.push({ date: termination, title: 'Phase 5 — Exit complete', sub: 'Final pay, Arbeitszeugnis, handover. Communication cascade has run in sequence: works council, then 1:1 affected, then team, then wider organisation.', tags: ['Phase 05'] });
+
+    renderTimeline(steps);
+
+    const efforts = [
+      { phase: 'Early idea & business case', level: 3, days: 15, who: 'Manager + HRBP' },
+      { phase: 'Stakeholder & WC assessment', level: 3, days: 7, who: 'HR + legal + management' },
+      { phase: 'IA / Sozialplan negotiation', level: wc === 'yes' ? 5 : 0, days: wc === 'yes' ? (isCollective ? 28 : 14) : 0, who: 'HR + works council + legal' },
+      { phase: 'Aufhebungsverträge offers', level: 3, days: 14, who: 'HR + line managers' },
+      { phase: 'Sozialauswahl & documentation', level: 4, days: 5, who: 'HR + legal' },
+      { phase: '§102 hearing per individual', level: wc === 'yes' ? 4 : 0, days: wc === 'yes' ? 7 : 0, who: 'HR + works council' },
+      { phase: 'Authority approvals', level: prot !== 'none' ? 5 : 0, days: prot !== 'none' ? 30 : 0, who: 'Legal + state authorities' },
+      { phase: 'Massenentlassungsanzeige', level: isCollective ? 4 : 0, days: isCollective ? 3 : 0, who: 'HR + Agentur für Arbeit' },
+      { phase: 'Notice & exit', level: 2, days: notice.days, who: 'HR + manager' }
+    ].filter(e => e.level > 0);
+
+    renderEffort(efforts);
+
+    const legal = [
+      { section: '§ 622 BGB', title: 'Statutory notice periods', body: 'Notice scales with tenure — from four weeks (under two years) up to seven months (twenty years and beyond). Rounded to the fifteenth or end of the calendar month.' },
+      { section: '§ 1 KSchG', title: 'Socially justified dismissal', body: 'Applies once the employee has six months tenure and the firm employs more than ten staff. Requires operational, personal, or conduct-based justification.' },
+      { section: '§§ 99, 111 BetrVG', title: 'Co-determination rights', body: 'Per your guidance: works council involvement is mandatory at the assessment phase. §99 covers individual personnel measures, §111 governs operational changes.' },
+      { section: '§ 111 BetrVG', title: 'Interessenausgleich', body: 'Agreement with the works council on whether and how the restructuring takes place. Covers description, justification, timeline, target structure, affected functions — not yet individuals.' },
+      { section: '§ 112 BetrVG', title: 'Sozialplan', body: 'Compensates and mitigates financial and social disadvantage. Severance calculation, transfer company, qualification programs, hardship rules. Often negotiated in parallel with the IA.' },
+      { section: '§ 102 BetrVG', title: 'Hearing per dismissal', body: 'Required for each individual dismissal once social selection is complete. Works council has one week (ordinary) or three days (extraordinary) to respond. No hearing renders the dismissal invalid.' },
+      { section: '§ 17 KSchG', title: 'Mass layoff notification', body: 'Above thresholds tied to company size, the Agentur für Arbeit must be notified before notices issue. The Massenentlassungsanzeige is a strict prerequisite.' },
+      { section: '§ 4 KSchG', title: 'Three-week limitation', body: 'The employee has precisely three weeks from receipt of the dismissal letter to file a Kündigungsschutzklage. Miss it and the dismissal is final.' },
+      { section: '§ 626 BGB', title: 'Extraordinary dismissal', body: 'Termination without notice for compelling cause. Must be issued within two weeks of the employer learning of the underlying facts.' },
+      { section: '§ 168 SGB IX', title: 'Severely disabled employees', body: 'Dismissal of an employee with recognised severe disability requires prior consent of the Integrationsamt. Without it, the dismissal is void.' },
+      { section: '§ 17 MuSchG', title: 'Maternity & parental leave', body: 'Dismissal during pregnancy, until four months after childbirth, and during parental leave is permitted only with supreme state authority approval.' }
+    ];
+    renderLegal(legal);
+  }
+
+  function buildUK(decision, count, tenure) {
+    const reps = document.getElementById('uk-reps').value;
+    const consult = ukConsultationDays(count);
+    const isCollective = count >= 20;
+    const isLarge = count >= 100;
+
+    const s1 = decision;
+    const s2 = addDays(s1, 7);
+    const s3 = addDays(s2, 3);
+    const s4 = addDays(s3, 1);
+    const electDays = reps === 'none' ? 14 : 0;
+    const s5 = addDays(s4, electDays);
+    const s6Start = addDays(s5, 1);
+    const s6End = isCollective ? addDays(s6Start, consult.days) : addDays(s6Start, 14);
+    const s7 = addDays(s6End, 2);
+    const s8 = addDays(s7, 5);
+    const s9 = addDays(s8, 7);
+    const s10 = addDays(s9, 3);
+    const noticeServed = s10;
+    const s11 = addDays(s10, 10);
+    const notice = ukNoticeFromTenure(tenure);
+    const termination = addDays(noticeServed, notice.days);
+
+    document.getElementById('stat1-label').innerHTML = 'Notice period <span class="info-icon">i</span>';
+    document.getElementById('stat-notice').textContent = notice.short;
+    document.getElementById('stat-notice-sub').textContent = notice.text;
+    document.getElementById('stat2-label').innerHTML = 'Termination date <span class="info-icon">i</span>';
+    document.getElementById('stat-termination').textContent = fmtDate(termination);
+    document.getElementById('stat-termination-sub').textContent = 'After dismissal meeting';
+    document.getElementById('stat-duration').textContent = daysBetween(decision, termination) + ' days';
+
+    // Tooltips
+    document.getElementById('tt-notice-body').textContent =
+      'UK statutory minimum notice under ERA 1996 s.86. Notice grows with complete years of service, capped at twelve weeks. Contractual notice may be longer.';
+    document.getElementById('tt-notice-formula').textContent = notice.rule;
+
+    document.getElementById('tt-termination-body').textContent =
+      'The day employment ends. Calculated from the dismissal meeting date plus the statutory notice period in days. No month-end rounding applies in the UK.';
+    document.getElementById('tt-termination-formula').textContent =
+      'Dismissal meeting (' + fmtDate(noticeServed) + ') + ' + notice.days + ' days notice = ' + fmtDate(termination) + '.';
+
+    const electStep = reps === 'none' && isCollective ? ' + rep election (14 days)' : '';
+    const consultStep = isCollective ? ' + collective consultation (' + consult.days + ' days)' : ' + individual consultation (14 days)';
+    document.getElementById('tt-duration-body').textContent =
+      'Total elapsed days from the decision date to the final termination date, summing every stage of the 12-step UK process that applies to this case.';
+    document.getElementById('tt-duration-formula').textContent =
+      'Prep & announcement (11 days)' + electStep + consultStep + ' + selection & outcome (14 days) + appeals (10 days) + dismissal & notice (' + notice.days + ' days).';
+
+    const alerts = [];
+    if (!isCollective) alerts.push('Fewer than twenty proposed redundancies: no statutory collective consultation duty, but fair process and individual consultation still required for all employees affected.');
+    if (isCollective && !isLarge) alerts.push('Twenty to ninety-nine proposed redundancies within ninety days: minimum thirty days of collective consultation before first dismissal. HR1 filing required.');
+    if (isLarge) alerts.push('One hundred or more proposed redundancies: minimum forty-five days of collective consultation. HR1 filing required. Penalty for non-compliance can be substantial.');
+    if (reps === 'none' && isCollective) alerts.push('No employee reps in place: election must be arranged before substantive consultation can begin. Adds approximately two weeks.');
+    if (reps === 'union') alerts.push('Recognised trade union present: union is the consultation counterpart. No separate election required.');
+    if (tenure < 2) alerts.push('Less than two years of service: no entitlement to statutory redundancy pay, and unfair dismissal claims are generally not available (with limited exceptions).');
+    if (tenure >= 2) alerts.push('Two or more years of service: employee qualifies for statutory redundancy pay and may bring an unfair dismissal claim. Selection criteria and process must be defensible.');
+    alerts.push('Dismissal meeting: employee has a statutory right to be accompanied by a colleague or trade union representative (ERA 1996 s.10).');
+
+    document.getElementById('alerts').innerHTML = alerts.map(a => '<div class="alert">' + a + '</div>').join('');
+
+    const steps = [
+      { date: s1, title: '01 — Is there a redundancy?', sub: 'Confirm that redundancies are genuinely necessary. Identify roles at risk and the business rationale.', tags: ['Phase 01'] },
+      { date: s2, title: '02 — Preparation & analysis', sub: 'Define selection pools. Draft selection criteria. Brief management. Engage legal and HR. No employee-facing communication yet.', tags: ['Phase 01'] },
+      { date: s3, title: '03 — Group meeting & announcement', sub: isCollective ? 'Group announcement to affected population. HR1 form filed with the Insolvency Service giving prior notification of proposed redundancies.' : 'Group announcement to affected population. HR1 not required below twenty proposed redundancies.', tags: isCollective ? ['HR1 form'] : ['Phase 02'] },
+      { date: s4, title: '04 — Affected employees put "at risk"', sub: 'Each affected employee formally placed at risk of redundancy and assigned to a selection pool.', tags: ['At risk'] }
+    ];
+    if (reps === 'none' && isCollective) {
+      steps.push({ date: s5, title: '05 — Election of employee representatives', sub: 'Organise election of reps for the consultation. Required where no recognised union or standing reps exist.', tags: ['Election'] });
+    } else if (reps === 'union') {
+      steps.push({ date: s5, title: '05 — Trade union confirmed as counterpart', sub: 'Recognised union acts as the consultation counterpart. No election required.', tags: ['Union'] });
+    } else {
+      steps.push({ date: s5, title: '05 — Reps confirmed', sub: 'Existing elected reps confirmed as consultation counterpart.', tags: ['Reps'] });
+    }
+    steps.push({ date: s6Start, title: '06 — Collective consultation begins', sub: 'Engage union or elected reps before decisions are final. Share rationale, numbers, selection criteria, timeline. Three to five meetings typical. Minimum ' + consult.label + '.', tags: [consult.label, 's.188 TULRCA'] });
+    steps.push({ date: s6End, title: '06b — Consultation period ends', sub: 'Calibrate and moderate final scores. Update affected employees on consultation outcomes throughout.', tags: ['Gate'] });
+    steps.push({ date: s7, title: '07 — Carry out redundancy selection', sub: 'Apply the agreed selection matrix to the pool. Scores moderated for fairness and bias. Documentation retained.', tags: ['Selection'] });
+    steps.push({ date: s8, title: '08 — Selection outcome meetings', sub: 'Individual consultation meeting with each affected employee. Discuss impact, scoring results, suitable alternative employment, and options. Employee informed of right of appeal against their score.', tags: ['1:1'] });
+    steps.push({ date: s9, title: '09 — Appeals & confirmations', sub: 'Scoring appeals heard. Employees above the redundancy cut-off confirmed as no longer at risk.', tags: ['Appeals'] });
+    steps.push({ date: s10, title: '10 — Dismissal meetings & dismissal letter', sub: 'Final consultation meeting. Employee has statutory right to be accompanied by a colleague or union rep. Written notice of redundancy issued, with final redundancy illustration and appeals process explained.', tags: ['ERA s.10', 'heavy'] });
+    steps.push({ date: s11, title: '11 — Appeals process', sub: 'Right of appeal against dismissal. Outplacement support offered where applicable.', tags: ['Appeals'] });
+    steps.push({ date: termination, title: '12 — Exits', sub: 'Notice period ends. Final pay, statutory redundancy pay where due, reference, return of property, handover complete.', tags: ['Exit'] });
+
+    renderTimeline(steps);
+
+    const efforts = [
+      { phase: 'Business case & assessment', level: 3, days: 7, who: 'Manager + HRBP' },
+      { phase: 'Preparation & pool definition', level: 3, days: 3, who: 'HR + line managers' },
+      { phase: 'HR1 filing', level: isCollective ? 3 : 0, days: isCollective ? 1 : 0, who: 'HR + Insolvency Service' },
+      { phase: 'Election of reps', level: reps === 'none' && isCollective ? 3 : 0, days: reps === 'none' && isCollective ? 14 : 0, who: 'HR + employees' },
+      { phase: 'Collective consultation', level: 5, days: isCollective ? consult.days : 14, who: 'HR + reps / union' },
+      { phase: 'Selection scoring & moderation', level: 4, days: 5, who: 'HR + line managers' },
+      { phase: 'Outcome meetings', level: 4, days: 7, who: 'Line managers + HR' },
+      { phase: 'Scoring appeals', level: 3, days: 7, who: 'HR + appeals panel' },
+      { phase: 'Dismissal meetings', level: 4, days: 3, who: 'Line managers + HR' },
+      { phase: 'Dismissal appeals', level: 3, days: 10, who: 'Appeals panel' },
+      { phase: 'Notice & exit', level: 2, days: notice.days, who: 'HR + handover team' }
+    ].filter(e => e.level > 0);
+
+    renderEffort(efforts);
+
+    const legal = [
+      { section: 'ERA 1996 s.86', title: 'Statutory notice periods', body: 'One week for the first two years of service, then one additional week per complete year of service, capped at twelve weeks. Contractual terms may exceed this.' },
+      { section: 'TULRCA 1992 s.188', title: 'Collective consultation duty', body: 'Triggered where the employer proposes to dismiss twenty or more employees as redundant within ninety days at one establishment.' },
+      { section: 'TULRCA s.188(1A)', title: 'Minimum consultation period', body: 'Thirty days minimum where twenty to ninety-nine redundancies are proposed; forty-five days where one hundred or more. Consultation must be completed before the first dismissal takes effect.' },
+      { section: 'HR1 Form', title: 'Government notification', body: 'Per your guidance: where twenty or more employees are at risk, an online HR1 form must be filed with the Insolvency Service giving prior notification of proposed redundancies.' },
+      { section: 'ERA 1996 s.135', title: 'Statutory redundancy pay', body: 'Available to employees with two or more years of continuous service. Calculated by age-banded weeks of capped weekly pay times years of service, to a maximum of twenty years.' },
+      { section: 'ERA 1996 s.10', title: 'Right to be accompanied', body: 'At any disciplinary or grievance meeting — including the dismissal meeting — the employee may be accompanied by a colleague or trade union representative.' },
+      { section: 'ERA 1996 s.98', title: 'Unfair dismissal', body: 'Redundancy is a potentially fair reason, but the employer must show a fair process: genuine redundancy situation, fair selection, meaningful consultation, consideration of alternatives.' },
+      { section: 'ET Tribunal limit', title: 'Three months less one day', body: 'An employee with two or more years of service must bring an unfair dismissal claim to the Employment Tribunal within three months less one day from the effective date of termination.' },
+      { section: 'Selection criteria', title: 'Fairness requirement', body: 'Per your guidance: fair selection criteria and consultation are required. Criteria should be objective, measurable, and capable of being scored and moderated. Bias review recommended.' },
+      { section: 'Suitable alternative', title: 'Duty to consider', body: 'The employer must consider whether suitable alternative employment exists. Unreasonable refusal of an offer may forfeit the right to statutory redundancy pay.' }
+    ];
+    renderLegal(legal);
+  }
+
+  function renderTimeline(steps) {
+    steps.sort((a, b) => a.date - b.date);
+    const tl = document.getElementById('timeline');
+    tl.innerHTML = '';
+    steps.forEach((s, i) => {
+      const row = document.createElement('div');
+      row.className = 'timeline-row';
+      const heavy = s.tags && s.tags.includes('heavy') ? ' heavy' : '';
+      const visibleTags = (s.tags || []).filter(t => t !== 'heavy');
+      const tagsHtml = visibleTags.map(t => {
+        const cls = country === 'UK' ? ' uk-tag' : '';
+        return '<span class="timeline-tag' + cls + '">' + t + '</span>';
+      }).join('');
+      row.innerHTML =
+        '<div class="timeline-date"><span class="day">' + fmtDay(s.date) + '</span>' + fmtMonthYear(s.date) + '</div>' +
+        '<div class="timeline-marker' + heavy + '"><div class="dot"></div><div class="num">' + String(i + 1).padStart(2, '0') + '</div></div>' +
+        '<div class="timeline-content">' +
+          '<div class="timeline-title">' + s.title + '</div>' +
+          '<div class="timeline-sub">' + s.sub + '</div>' +
+          tagsHtml +
+        '</div>';
+      tl.appendChild(row);
+    });
+  }
+
+  function renderEffort(efforts) {
+    const ec = document.getElementById('effort');
+    ec.innerHTML = '';
+    efforts.forEach(e => {
+      const pct = (e.level / 5) * 100;
+      const cls = e.level >= 4 ? 'high' : e.level >= 3 ? 'med' : 'low';
+      const row = document.createElement('div');
+      row.className = 'effort-row';
+      row.innerHTML =
+        '<div><div class="effort-phase">' + e.phase + '</div><div class="effort-who">' + e.who + '</div></div>' +
+        '<div class="effort-bar-wrap"><div class="effort-bar ' + cls + '" style="width: ' + pct + '%;"></div></div>' +
+        '<div class="effort-days"><span class="num">' + e.days + '</span>days</div>';
+      ec.appendChild(row);
+    });
+  }
+
+  function renderLegal(legal) {
+    const lg = document.getElementById('legal');
+    lg.innerHTML = '';
+    legal.forEach(l => {
+      const card = document.createElement('div');
+      card.className = 'legal-card';
+      card.innerHTML =
+        '<div class="legal-section">' + l.section + '</div>' +
+        '<div class="legal-title">' + l.title + '</div>' +
+        '<div class="legal-body">' + l.body + '</div>';
+      lg.appendChild(card);
+    });
+  }
+
+  function toggleControls() {
+    const deOnly = ['ctrl-works-council', 'ctrl-protection', 'ctrl-contract', 'ctrl-grounds'];
+    const ukOnly = ['ctrl-uk-reps'];
+    deOnly.forEach(id => document.getElementById(id).classList.toggle('hidden', country !== 'DE'));
+    ukOnly.forEach(id => document.getElementById(id).classList.toggle('hidden', country !== 'UK'));
+  }
+
+  document.querySelectorAll('.country-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      country = btn.dataset.country;
+      document.querySelectorAll('.country-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.body.classList.toggle('uk-mode', country === 'UK');
+      toggleControls();
+      compute();
+    });
+  });
+
+  ['decision-date', 'redundancy-count', 'tenure',
+   'works-council', 'protection', 'contract', 'grounds', 'uk-reps'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', compute);
+    el.addEventListener('change', compute);
+  });
+
+  toggleControls();
+  compute();
+
+  /* ---- Login gate ---- */
+  (function () {
+    // SHA-256 of the access password. The literal password is not stored here.
+    var EXPECTED = '21a3d9f835e96750c97d92b284efb38a017c8c927fd23e1f97644eae83d6ce73';
+
+    async function sha256(str) {
+      var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf))
+        .map(function (b) { return b.toString(16).padStart(2, '0'); })
+        .join('');
+    }
+
+    var overlay = document.getElementById('gate-overlay');
+    var card = document.getElementById('gate-card');
+    var input = document.getElementById('gate-password');
+    var btn = document.getElementById('gate-btn');
+    var err = document.getElementById('gate-error');
+
+    async function attempt() {
+      var entered = await sha256(input.value);
+      if (entered === EXPECTED) {
+        overlay.style.transition = 'opacity 0.3s';
+        overlay.style.opacity = '0';
+        setTimeout(function () {
+          overlay.remove();
+          document.body.classList.remove('locked');
+        }, 300);
+      } else {
+        err.classList.add('show');
+        card.classList.add('gate-shake');
+        input.value = '';
+        input.focus();
+        setTimeout(function () { card.classList.remove('gate-shake'); }, 400);
+      }
+    }
+
+    btn.addEventListener('click', attempt);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') attempt();
+      else err.classList.remove('show');
+    });
+    input.focus();
+  })();
+</script>
+
+</body>
+</html>
